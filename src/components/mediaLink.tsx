@@ -32,7 +32,7 @@ const MediaLink = async ({ target, content } : Props) => {
     case '1.25': imageClass = 'is-5by4'; break;
     case '1.33': imageClass = 'is-4by3'; break;
     case '1.50': imageClass = 'is-3by2'; break;
-    case '1.60': imageClass = 'is-5by3'; break;
+    case '1.67': imageClass = 'is-5by3'; break;
     case '1.78': imageClass = 'is-16by9'; break;
     case '2.00': imageClass = 'is-2by1'; break;
     case '3.00': imageClass = 'is-3by1'; break;
