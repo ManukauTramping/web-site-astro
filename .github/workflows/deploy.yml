@@ -27,10 +27,10 @@ jobs:
         env:
           CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
           CONTENTFUL_DELIVERY_TOKEN: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}
-          CONTENTFUL_PREVIEW_TOKEN: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}
+          CONTENTFUL_PREVIEW_TOKEN: ${{ secrets.CONTENTFUL_PREVIEW_TOKEN }}
           CONTENTFUL_DELIVERY_API: cdn.contentful.com
           CONTENTFUL_PREVIEW_API: preview.contentful.com
-          CONTENTFUL_USE_PREVIEW_API: false
+          CONTENTFUL_USE_PREVIEW_API: true
 
       # Deploy using an explicit flag based on the trigger event
       - name: Deploy to Netlify
