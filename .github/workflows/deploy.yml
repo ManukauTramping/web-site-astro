@@ -55,6 +55,12 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
+          CONTENTFUL_DELIVERY_TOKEN: ${{ secrets.CONTENTFUL_DELIVERY_TOKEN }}
+          CONTENTFUL_PREVIEW_TOKEN: ${{ secrets.CONTENTFUL_PREVIEW_TOKEN }}
+          CONTENTFUL_DELIVERY_API: cdn.contentful.com
+          CONTENTFUL_PREVIEW_API: preview.contentful.com
+          CONTENTFUL_USE_PREVIEW_API: true
 
       # Leave a comment on the Pull Request with the preview link
       - name: Comment PR with Preview Link
