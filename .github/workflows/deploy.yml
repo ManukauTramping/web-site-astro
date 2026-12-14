@@ -36,7 +36,7 @@ jobs:
       - name: Deploy to Netlify
         id: netlify-deploy
         run: |
-          npm install netlify-cli --save-dev
+          npm install -g netlify-cli
           
           # If the event is a push to main, deploy to production. Otherwise, deploy a preview.
           if [ "${{ github.event_name }}" = "push" ]; then
