@@ -36,17 +36,17 @@ jobs:
       - name: Deploy to Netlify
         id: netlify-deploy
         run: |
-          npm install -g netlify-cli
+          npm install netlify-cli --save-dev
           
           # If the event is a push to main, deploy to production. Otherwise, deploy a preview.
           if [ "${{ github.event_name }}" = "push" ]; then
             echo "Deploying to Production..."
-            OUTPUT=$(netlify deploy --dir=dist --prod --json)
+            OUTPUT=$(netlify deploy --dir=dist --prod --json --no-build)
           else
             echo "Deploying Pull Request Preview..."
             PR_NUMBER=${{ github.event.pull_request.number }}
             ALIAS="pr_preview_".$PR_NUMBER
-            OUTPUT=$(netlify deploy --dir=dist --json --alias $ALIAS)
+            OUTPUT=$(netlify deploy --dir=dist --json --alias $ALIAS --no-build)
           fi
           
           # Extract the deploy URL from the JSON output for the next step
