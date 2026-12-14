@@ -46,7 +46,7 @@ jobs:
             echo "Deploying Pull Request Preview..."
             PR_NUMBER=${{ github.event.pull_request.number }}
             ALIAS="pr_preview_".$PR_NUMBER
-            OUTPUT=$(netlify deploy --dir=dist --json --alias $ALIAS --no-build)
+            OUTPUT=$(netlify deploy --dir=dist --json --no-build --alias $ALIAS)
           fi
           
           # Extract the deploy URL from the JSON output for the next step
