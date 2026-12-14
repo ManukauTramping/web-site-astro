@@ -11,13 +11,13 @@
     "build-bulma": "sass --load-path=node_modules src/styles/style-bulma.scss src/components/style-bulma.css"
   },
   "dependencies": {
-    "@astrojs/react": "^4.4.2",
+    "@astrojs/react": "^7.1.10",
     "@contentful/rich-text-html-renderer": "^17.1.6",
     "@contentful/rich-text-react-renderer": "^16.1.6",
     "@contentful/rich-text-types": "^17.2.5",
     "@types/react": "^19.2.6",
     "@types/react-dom": "^19.2.3",
-    "astro": "^5.16.1",
+    "astro": "^7.5.1",
     "astro-navbar": "^2.4.0",
     "astro-swiper": "^1.1.0",
     "bulma": "^0.9.4",
