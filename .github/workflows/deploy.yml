@@ -41,12 +41,12 @@ jobs:
           # If the event is a push to main, deploy to production. Otherwise, deploy a preview.
           if [ "${{ github.event_name }}" = "push" ]; then
             echo "Deploying to Production..."
-            OUTPUT=$(netlify deploy --dir=public --prod --json)
+            OUTPUT=$(netlify deploy --dir=dist --prod --json)
           else
             echo "Deploying Pull Request Preview..."
             PR_NUMBER=${{ github.event.pull_request.number }}
             ALIAS="pr_preview_".$PR_NUMBER
-            OUTPUT=$(netlify deploy --dir=public --json --alias $ALIAS)
+            OUTPUT=$(netlify deploy --dir=dist --json --alias $ALIAS)
           fi
           
           # Extract the deploy URL from the JSON output for the next step
