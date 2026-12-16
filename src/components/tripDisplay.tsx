@@ -36,7 +36,7 @@ const TripDisplay = ({ trips, daysOfWeek, historical } : Props) =>
       return null
 
     return (
-      <article key={ title } className="card has-background-success-light is-left-text-aligned">
+      <article key={ title } className="card has-background-section is-left-text-aligned">
         <div className="card-header-title">{moment(node.tripDate).format("dddd Do MMMM YYYY")}</div>
         <div className="card-header-title">{title}</div>
          <section className="card-content">
