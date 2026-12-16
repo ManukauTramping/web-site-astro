@@ -14,15 +14,18 @@ const BulmaNavbar= ({pages, dropdownMenus}: Props) => {
         <a className="navbar-item is-size-3 is-size-4-mobile" href={'/index'}>
           {siteMetadata.author}
         </a>
-        <a role="button" className={`navbar-burger burger ${ isBurgerActive ? 'is-active' : ''}`} aria-label="menu" aria-expanded="false"
-          onClick={() => setIsBurgerActive(!isBurgerActive)}>
+        <button className={`navbar-burger bulma-burger-mixin ${isBurgerActive ? 'is-active' : ''}`}
+                aria-label="menu"
+                aria-expanded="false"
+                onClick={() => setIsBurgerActive(!isBurgerActive)}>
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
-        </a>
+          <span aria-hidden="true"></span>
+        </button>
       </div>
 
-      <div id="navbarMenu" className={`navbar-menu ${ isBurgerActive ? 'is-active' : ''}`}>
+      <div id="navbarMenu" className={`navbar-menu ${isBurgerActive ? 'is-active' : ''}`}>
         <div className="navbar-start">
         </div>
         <div className="navbar-end">
@@ -35,7 +38,7 @@ const BulmaNavbar= ({pages, dropdownMenus}: Props) => {
                   : `/${node.slug}`
 
               return (
-                  <a key={name} className="navbar-item is-size-5" href={slug}
+                  <a key={name} className="navbar-item is-size-5 is-hoverable" href={slug}
                         onClick={() => setIsBurgerActive(!isBurgerActive)}>
                     {name}
                   </a>
@@ -64,7 +67,10 @@ const BulmaNavbar= ({pages, dropdownMenus}: Props) => {
                         const slug = page.fields.slug.toString();
 
                         return (
-                          <a key={name} className="navbar-item is-size-5" href={`/${slug}`} onClick={() => setIsBurgerActive(!isBurgerActive)}>
+                          <a key={name}
+                             className="navbar-item is-size-5"
+                             href={`/${slug}`}
+                             onClick={() => setIsBurgerActive(!isBurgerActive)}>
                             {name}
                           </a>
                         )
