@@ -64,6 +64,22 @@
   }
 }
 
+.floating-element-tablet {
+  @include mixins.tablet {
+    float: left;
+    width: 50%;
+    margin-right: 20px;
+  }
+}
+
+.floating-element-desktop {
+  @include mixins.desktop {
+    float: left;
+    width: 50%;
+    margin-right: 20px;
+  }
+}
+
 .is-displayed-tablet-only {
   @include mixins.mobile {
     display: none !important;

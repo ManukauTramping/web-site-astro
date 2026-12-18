@@ -1,24 +1,18 @@
 import React from "react"
-import { type Link } from "@contentful/rich-text-types";
-import {ContactContentTypeId, contentfulClient, PageContentTypeId} from "../lib/contentful.ts";
+import { ContactContentTypeId, PageContentTypeId } from "../lib/contentful.ts";
+import type {Entry} from "contentful";
 
 interface Props {
-  target: Link<'Entry'>,
+  entry: Entry,
 }
 
-const EntryLink = async ({ target } : Props) => {
-  const entry = await contentfulClient.getEntry(target.sys.id);
-
-  if (!entry) {
-    return <></>;
-  }
-
+const EntryLink = async ({ entry } : Props) => {
   if (entry.sys.contentType.sys.id === PageContentTypeId) {
     const url = entry.fields.slug === '/'
-      ? '/index'
-      : `/${entry.fields.slug}`;
+      ? 'index'
+      : entry.fields.slug?.toString() ?? '';
     const name = entry.fields.name?.toString();
-    return <a href={url} key={url} className={'link-color'}>{name}</a>;
+    return <a href={`/${url}`} key={url} className={'link-color'}>{name}</a>;
   }
 
   if (entry.sys.contentType.sys.id === ContactContentTypeId) {
