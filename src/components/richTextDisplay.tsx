@@ -12,27 +12,33 @@ const RichTextDisplay = ({ richText }: Props) => {
   const options: Options = {
     renderNode: {
       [INLINES.HYPERLINK]: (node) => {
-        const uri: string = node.data.uri.toString();
-        const name = helpers.isText(node.content[0]) ? node.content[0].value : '';   //documentToReactComponents(node.content, {})
-        return <a href={uri} key={uri} className={'link-color'}>{name}</a>
+        const uri = node.data.uri?.toString() ?? '';
+        const name = helpers.isText(node.content[0]) ? node.content[0].value : '';
+        return <a href={uri} key={uri} className={'link-color'} target={'_blank'}>{name}</a>
       },
 
       [INLINES.ASSET_HYPERLINK]: (node, children) =>
-        <MediaLink target={node.data.target} content={node.content[0].toString()} />,
+        <MediaLink asset={node.data.target} content={node.content[0].toString()} />,
 
       [BLOCKS.EMBEDDED_ASSET]: (node, children) =>
-        <MediaLink target={node.data.target} content={''} />,
+        <MediaLink asset={node.data.target} content={''} />,
 
-      [INLINES.ENTRY_HYPERLINK]: (node) =>
-        <EntryLink target={node.data.target} />,
+      [INLINES.ENTRY_HYPERLINK]: (node) => {
+        const slug = node.data.target.fields.slug === '/'
+          ? 'index'
+          : node.data.target.fields.slug?.toString() ?? '';
+        const name = helpers.isText(node.content[0]) ? node.content[0].value : '';
+        return <a href={`/${slug}`} key={slug} className={'link-color'}>{name}</a>
+      },
 
       [BLOCKS.EMBEDDED_ENTRY]: (node, children) =>
-        <EntryLink target={node.data.target} />,
+        <EntryLink entry={node.data.target} />,
 
       [INLINES.EMBEDDED_ENTRY]: (node, children) =>
-        <EntryLink target={node.data.target} />,
+        <EntryLink entry={node.data.target} />,
 
-      [BLOCKS.HR]: (node, children) => <hr className={'horizontal-line'} />,
+      [BLOCKS.HR]: (node, children) =>
+        <hr className={'horizontal-line'} />,
     },
   }
 

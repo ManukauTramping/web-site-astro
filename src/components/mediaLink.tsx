@@ -1,20 +1,17 @@
 import React from "react"
-import type { Link } from "@contentful/rich-text-types";
-import { contentfulClient } from "../lib/contentful.ts";
+import type {Asset} from "contentful";
 
 interface Props {
-  target: Link<'Asset'>,
+  asset: Asset<undefined, string>,
   content: string,
 }
 
-const MediaLink = async ({ target, content } : Props) => {
-  const asset = await contentfulClient.getAsset(target.sys.id);
-
-  if (!asset || !asset.fields || !asset.fields.file) {
+const MediaLink = async ({ asset, content } : Props) => {
+  if (asset?.fields?.file === undefined) {
     return <></>;
   }
 
-  const file= asset.fields.file;
+  const file= asset?.fields?.file;
   const aspectRatio = file.details.image?.height !== undefined && file.details.image?.width !== undefined
     ?  file.details.image?.width / file.details.image?.height
     : undefined;
@@ -41,7 +38,7 @@ const MediaLink = async ({ target, content } : Props) => {
 
   return (
     file.contentType.startsWith('image')
-      ? <div className={`image ${imageClass}`}>
+      ? <div className={`image ${imageClass} floating-element-desktop`}>
           <img
             src={file.url}
             alt={content}
@@ -58,7 +55,7 @@ const MediaLink = async ({ target, content } : Props) => {
           className={'link-color'}
           target={'_blank'}
         >
-          {file.fileName}
+          {asset.fields.title}
         </a>
   )
 }
