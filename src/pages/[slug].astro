@@ -43,18 +43,18 @@ const carouselImages = photoCarousel === undefined
       .filter(photo => photo !== undefined)
       .map(photo => {
         return {
-          title: photo.fields.title !== undefined ? photo.fields.title : '',
+          title: photo.fields.title ?? '',
           url: photo.fields.file !== undefined ? `https:${photo.fields.file.url}` : '',
         }
       })
 ---
-  <Layout>
-    <section class="content p-3 is-size-6">
-      <article class="is-clearfix pb-5">
-        {carouselImages && <PhotoCarousel images={carouselImages} />}
-        <RichTextDisplay richText={content} />
-      </article>
-      {photoLinks && <PhotoLinks photoLinks={photoLinks.filter(link => link !== undefined)}/>}
-      {includeTrips && <PlannedTripQuery daysOfWeek={null} />}
-    </section>
-  </Layout>
+<Layout>
+  <section class="content p-3 is-size-6">
+    <article class="is-clearfix pb-5">
+      {carouselImages && <PhotoCarousel images={carouselImages} />}
+      <RichTextDisplay richText={content} />
+    </article>
+    {photoLinks && <PhotoLinks photoLinks={photoLinks.filter(link => link !== undefined)}/>}
+    {includeTrips && <PlannedTripQuery daysOfWeek={null} />}
+  </section>
+</Layout>

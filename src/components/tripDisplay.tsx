@@ -17,10 +17,8 @@ const TripDisplay = ({ trips, daysOfWeek, historical } : Props) =>
     const node = trip.fields;
     const tripDate = moment(node.tripDate);
     const title = node.title.toString();
-    const terrainDifficulty = node.terrainDifficulty === undefined
-      ? node.grade.toString()
-      : node.terrainDifficulty.toString();
-    const expectedDuration = node.expectedDuration === undefined ? '' : node.expectedDuration.toString();
+    const terrainDifficulty = node.terrainDifficulty?.toString() ?? node.grade.toString();
+    const expectedDuration = node.expectedDuration?.toString() ?? '';
     const description = node.description.nodeType === 'document' ? node.description as Document : null;
     const leaders = Array.isArray(node.leaders)
       ? node.leaders
